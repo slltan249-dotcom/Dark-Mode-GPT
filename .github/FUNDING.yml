@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>مود جي بي تي - معلومات الهكر والأمن السيبراني</title>
+<style>
+  :root {
+    --bg-color: #0b120d;
+    --text-color: #a1d490;
+    --accent-color: #22bb33;
+    --btn-bg: #123315;
+    --btn-hover: #1a4d1a;
+    --border-color: #3b6b3b;
+    --warning-color: #cc3333;
+    --glow-color: #33ff33;
+    --glow-dark: #1a3300;
+  }
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    margin: 0;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    direction: rtl;
+    min-height: 100vh;
+    padding: 15px;
+    user-select: none;
+  }
+  header {
+    text-align: center;
+    margin-bottom: 20px;
+  }
+  header h1 {
+    font-size: 2.5em;
+    margin-bottom: 0;
+    color: var(--accent-color);
+    text-shadow:
+      0 0 5px var(--glow-color),
+      0 0 10px var(--glow-color),
+      0 0 20px var(--glow-color);
+  }
+  .subtitle {
+    font-size: 1em;
+    font-weight: normal;
+    margin: 3px 0 5px 0;
+    color: var(--text-color);
+  }
+  .warning {
+    color: var(--warning-color);
+    font-weight: bold;
+    margin-bottom: 15px;
+  }
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+  nav button {
+    background-color: var(--btn-bg);
+    color: var(--text-color);
+    border: 1.5px solid var(--border-color);
+    padding: 10px 18px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background-color 0.3s ease;
+    box-shadow:
+      0 0 5px var(--glow-color);
+  }
+  nav button:hover,
+  nav button:focus {
+    background-color: var(--btn-hover);
+    outline: none;
+    box-shadow:
+      0 0 10px var(--glow-color),
+      0 0 20px var(--glow-color);
+  }
+  main {
+    max-width: 900px;
+    margin: auto;
+    background: #162216;
+    border-radius: 12px;
+    padding: 25px;
+    box-shadow:
+      0 0 15px var(--glow-color);
+    min-height: 400px;
+    overflow-y: auto;
+    line-height: 1.6;
+    font-size: 1.15em;
+    color: var(--text-color);
+  }
+  h2 {
+    color: var(--accent-color);
+    margin-bottom: 12px;
+    text-shadow:
+      0 0 5px var(--glow-color),
+      0 0 10px var(--glow-color);
+  }
+  p, li {
+    margin-bottom: 10px;
+    text-shadow: 0 0 2px var(--glow-dark);
+  }
+  a {
+    color: #44ee66;
+    text-decoration: underline;
+  }
+  a:hover {
+    color: #77ff99;
+    text-decoration: none;
+  }
+  code {
+    background-color: #223322;
+    padding: 3px 6px;
+    border-radius: 4px;
+    font-family: monospace;
+    color: #a0ffa0;
+  }
+  ul {
+    margin-left: 20px;
+    margin-bottom: 15px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>مود جي بي تي</h1>
+  <h3 class="subtitle">الأمن السيبراني</h3>
+  <p class="warning">⚠️ نحنا غير مسؤولين عن أي عملية اختراق أو استخدام غير قانوني</p>
+  <nav>
+    <button data-section="intro">معلومات أساسية</button>
+    <button data-section="tools">أدوات وتقنيات</button>
+    <button data-section="protection">نصائح حماية</button>
+    <button data-section="codes">أكواد واختبارات</button>
+    <button data-section="sources">مصادر وروابط</button>
+    <button data-section="stories">قصص وأسماء هكرات</button>
+    <button data-section="darkweb">طريقة دخول الدارك ويب</button>
+    <button data-section="extras">مواضيع إضافية</button>
+  </nav>
+</header>
+
+<main id="content-area">
+  <!-- المحتوى يتغير هنا -->
+</main>
+
+<script>
+  const contentArea = document.getElementById("content-area");
+  const buttons = document.querySelectorAll("nav button");
+
+  const data = {
+    intro: `
+      <h2>معلومات أساسية عن الهكر وأنواعه</h2>
+      <p>الهكر هو شخص يستخدم مهارات تقنية لاختراق أنظمة الحواسيب أو الشبكات. الأنواع الرئيسية:</p>
+      <ul>
+        <li><b>الهاكر الأخلاقي (White Hat):</b> يختبر الأنظمة لتحسين الحماية.</li>
+        <li><b>الهاكر الأسود (Black Hat):</b> يقوم بالاختراق لأغراض ضارة أو سرقة معلومات.</li>
+        <li><b>الهاكر الرمادي (Gray Hat):</b> مزيج بين الاثنين، يقوم بالاختراق أحياناً بدون إذن لكن لأغراض غير ضارة.</li>
+        <li><b>هاكر القبعة الزرقاء (Blue Hat):</b> يختبر الأنظمة قبل إطلاقها لضمان الأمان.</li>
+        <li><b>هاكر القبعة الحمراء (Red Hat):</b> يستخدم أساليب هجومية ضد الهاكرز السيئين.</li>
+      </ul>
+      <p>الأمن السيبراني هو حماية الأنظمة الرقمية من الهجمات، ويشمل إجراءات وسياسات وتقنيات للحفاظ على الخصوصية وسلامة البيانات.</p>
+    `,
+    tools: `
+      <h2>أدوات وتقنيات مشهورة في الأمن السيبراني</h2>
+      <ul>
+        <li><b>Nmap:</b> أداة لفحص الشبكات واكتشاف الأجهزة والخدمات.</li>
+        <li><b>Wireshark:</b> لتحليل حركة الشبكة والتقاط الحزم.</li>
+        <li><b>Metasploit:</b> منصة لاختبار الاختراق وأتمتة الهجمات.</li>
+        <li><b>John the Ripper:</b> أداة لكسر كلمات السر.</li>
+        <li><b>Aircrack-ng:</b> لاختبار أمان شبكات الواي فاي.</li>
+        <li><b>Burp Suite:</b> لتحليل واختبار تطبيقات الويب.</li>
+        <li><b>Hydra:</b> لكسر كلمات السر عن طريق الهجوم بالقوة الغاشمة.</li>
+        <li><b>OWASP ZAP:</b> أداة مفتوحة المصدر لفحص ثغرات تطبيقات الويب.</li>
+      </ul>
+    `,
+    protection: `
+      <h2>نصائح حماية قوية</h2>
+      <ul>
+        <li>استخدم كلمات سر قوية وفريدة لكل حساب.</li>
+        <li>فعّل التحقق بخطوتين (2FA) أينما كان متاحاً.</li>
+        <li>تجنب الضغط على روابط أو مرفقات مشبوهة في الإيميل.</li>
+        <li>حدّث أنظمة التشغيل والبرامج بانتظام.</li>
+        <li>استخدم برامج مكافحة الفيروسات وجدران الحماية.</li>
+        <li>احرص على تشفير الاتصال باستخدام VPN موثوق.</li>
+        <li>تعلّم كيف تتحقق من صحة المواقع قبل إدخال بياناتك.</li>
+        <li>لا تشارك معلوماتك الشخصية مع أشخاص غير موثوقين.</li>
+      </ul>
+    `,
+    codes: `
+      <h2>أمثلة على أكواد هجمات واختبارات اختراق</h2>
+      <p>هنا بعض الأمثلة البسيطة لأوامر وأكواد مستخدمة في اختبارات الاختراق:</p>
+      <ul>
+        <li><code>nmap -sS 192.168.1.1</code> - مسح TCP SYN لاكتشاف المنافذ المفتوحة.</li>
+        <li><code>hydra -l admin -P passwords.txt ftp://192.168.1.10</code> - هجوم بالقوة الغاشمة على FTP.</li>
+        <li><code>sqlmap -u "http://target.com/vuln?id=1" --dump</code> - اختبار ثغرة SQL Injection.</li>
+        <li><code>airmon-ng start wlan0</code> - تفعيل وضع المراقبة لشبكة واي فاي.</li>
+        <li><code>sudo tcpdump -i eth0</code> - التقاط وتحليل حركة الشبكة.</li>
+      </ul>
+    `,
+    sources: `
+      <h2>مصادر تعليمية وروابط مهمة</h2>
+      <ul>
+        <li><a href="https://www.cybrary.it" target="_blank">Cybrary - دورات مجانية للأمن السيبراني</a></li>
+        <li><a href="https://www.hackerone.com" target="_blank">HackerOne - منصة مكافآت الثغرات</a></li>
+        <li><a href="https://www.owasp.org" target="_blank">OWASP - موارد لأمان تطبيقات الويب</a></li>
+        <li><a href="https://www.youtube.com/c/LiveOverflow" target="_blank">LiveOverflow - قناة يوتيوب تعليمية</a></li>
+        <li><a href="https://www.youtube.com/c/TheCyberMentor" target="_blank">The Cyber Mentor - قناة يوتيوب</a></li>
+        <li><a href="https://www.udemy.com/topic/cyber-security/" target="_blank">Udemy - دورات مدفوعة للأمن السيبراني</a></li>
+      </ul>
+    `,
+    stories: `
+      <h2>قصص وأسماء هكرات مشهورين</h2>
+      <ul>
+        <li><b>كيفن ميتنيك:</b> أشهر هاكر في التاريخ، تم القبض عليه بسبب اختراقه أنظمة حكومية.</li>
+        <li><b>أدريان لامو:</b> اخترق أنظمة كبيرة مثل مايكروسوفت ونيويورك تايمز.</li>
+        <li><b>جوليان أسانج:</b> مؤسس ويكيليكس، نشر معلومات سرية.</li>
+        <li><b>أندرو أوهيغينز:</b> هاكر أخلاقي متخصص في أمن المعلومات.</li>
+        <li><b>مجموعات الهاكرز:</b> مثل Anonymous وLizard Squad.</li>
+      </ul>
+    `,
+    darkweb: `
+      <h2>طريقة دخول الدارك ويب بأمان</h2>
+      <p>الدراك ويب هو جزء من الإنترنت لا يتم فهرسته في محركات البحث ويحتاج أدوات خاصة للوصول إليه.</p>
+      <ul>
+        <li>استخدم متصفح <b>Tor Browser</b> الرسمي من الموقع: <a href="https://www.torproject.org" target="_blank">torproject.org</a>.</li>
+        <li>لا تكشف عن هويتك: لا تستخدم معلومات شخصية أثناء التصفح.</li>
+        <li>فعّل VPN قبل تشغيل Tor لزيادة الحماية.</li>
+        <li>تجنب تحميل أي ملفات أو النقر على روابط مشبوهة.</li>
+        <li>استخدم أنظمة تشغيل مؤقتة (مثل Tails) للحماية القصوى.</li>
+      </ul>
+    `,
+    extras: `
+      <h2>مواضيع إضافية ومهمة</h2>
+      <ul>
+        <li><b>تشفير معلوماتك:</b> تعلم كيف تستخدم تقنيات التشفير المختلفة لحماية بياناتك.</li>
+        <li><b>أقصى حماية للأيفون:</b> تفعيل Face ID، تشفير البيانات، تحديث النظام، واستخدام VPN موثوق.</li>
+        <li><b>أقصى حماية للاندرويد والسامسونج:</b> ضبط الأذونات، تحديث النظام، استخدام تطبيقات الحماية، تفعيل التشفير، واستخدام VPN.</li>
+        <li><b>تقليل نسبة الاختراق:</b> استخدام كلمات مرور قوية، التحديث المستمر، عدم تحميل برامج من مصادر غير موثوقة.</li>
+        <li><b>تعلم لغة بايثون:</b> بداية ممتازة لتعلم الأمن السيبراني مع <a href="https://www.youtube.com/watch?v=_uQrJ0TkZlc" target="_blank">YouTube Python Tutorial</a>.</li>
+        <li><b>تشفير الإنترنت الخاص بك:</b> استخدام VPN، HTTPS، وأدوات التشفير لتأمين الاتصال.</li>
+        <li><b>إخفاء هويتك على الإنترنت:</b> استخدام Tor، VPN، وضبط إعدادات الخصوصية في المتصفحات.</li>
+        <li><b>أقوى متصفحات التشفير وVPN:</b> Tor، Brave، NordVPN، ExpressVPN، ProtonVPN.</li>
+        <li><b>تشغيل أقصى أداء للإنترنت:</b> تحديث الراوتر، استخدام DNS سريع، ضبط إعدادات الجهاز.</li>
+        <li><b>أدوات لا ينصح باستخدامها:</b> أدوات قد تكون ضارة أو غير موثوقة، كأدوات تروجان أو برامج تجسس.</li>
+        <li><b>كيفية الحصول على الأدوات:</b> من مصادر موثوقة فقط، ومواقع مشروعة مثل GitHub أو مواقع شركات الأمن.</li>
+        <li><b>كيف تدخل مجال الأمن السيبراني:</b> تعلم الشبكات، أنظمة التشغيل، لغات البرمجة، ثم تخصص في اختبار الاختراق أو التحليل الجنائي الرقمي.</li>
+        <li><b>ما هو الأمن السيبراني:</b> حماية الأنظمة الرقمية من الهجمات الإلكترونية.</li>
+        <li><b>ما هو الهكر:</b> الأشخاص الذين يستخدمون مهاراتهم التقنية لاختراق الأنظمة، سواء لأغراض ضارة أو حسنة.</li>
+        <li><b>الفرق بين الأمن السيبراني والهكر:</b> الأمن السيبراني هو المجال الواسع للحماية، والهكر هو الشخص الذي يختبر أو يخترق الأنظمة.</li>
+        <li><b>طرق حماية الإنترنت العام:</b> استخدام شبكات VPN، تجنب الدخول على شبكات واي فاي عامة غير موثوقة.</li>
+        <li><b>أنواع أدوات مثل DDoS:</b> هجمات تعطيل الخدمة الموزعة، وكيف تحمي نفسك منها باستخدام جدران الحماية وأنظمة كشف التسلل.</li>
+      </ul>
+    `
+  };
+
+  function showContent(section) {
+    if (data[section]) {
+      contentArea.innerHTML = data[section];
+    } else {
+      contentArea.innerHTML = "<p>لا توجد معلومات متاحة لهذه الفئة.</p>";
+    }
+  }
+
+  showContent("intro");
+
+  buttons.forEach(btn => {
+    btn.addEventListener("click", () => {
+      showContent(btn.dataset.section);
+    });
+  });
+</script>
+
+</body>
+</html><!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>مود جي بي تي - معلومات الهكر والأمن السيبراني</title>
+<style>
+  :root {
+    --bg-color: #0b120d;
+    --text-color: #a1d490;
+    --accent-color: #22bb33;
+    --btn-bg: #123315;
+    --btn-hover: #1a4d1a;
+    --border-color: #3b6b3b;
+    --warning-color: #cc3333;
+    --glow-color: #33ff33;
+    --glow-dark: #1a3300;
+  }
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    margin: 0;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    direction: rtl;
+    min-height: 100vh;
+    padding: 15px;
+    user-select: none;
+  }
+  header {
+    text-align: center;
+    margin-bottom: 20px;
+  }
+  header h1 {
+    font-size: 2.5em;
+    margin-bottom: 0;
+    color: var(--accent-color);
+    text-shadow:
+      0 0 5px var(--glow-color),
+      0 0 10px var(--glow-color),
+      0 0 20px var(--glow-color);
+  }
+  .subtitle {
+    font-size: 1em;
+    font-weight: normal;
+    margin: 3px 0 5px 0;
+    color: var(--text-color);
+  }
+  .warning {
+    color: var(--warning-color);
+    font-weight: bold;
+    margin-bottom: 15px;
+  }
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+  nav button {
+    background-color: var(--btn-bg);
+    color: var(--text-color);
+    border: 1.5px solid var(--border-color);
+    padding: 10px 18px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background-color 0.3s ease;
+    box-shadow:
+      0 0 5px var(--glow-color);
+  }
+  nav button:hover,
+  nav button:focus {
+    background-color: var(--btn-hover);
+    outline: none;
+    box-shadow:
+      0 0 10px var(--glow-color),
+      0 0 20px var(--glow-color);
+  }
+  main {
+    max-width: 900px;
+    margin: auto;
+    background: #162216;
+    border-radius: 12px;
+    padding: 25px;
+    box-shadow:
+      0 0 15px var(--glow-color);
+    min-height: 400px;
+    overflow-y: auto;
+    line-height: 1.6;
+    font-size: 1.15em;
+    color: var(--text-color);
+  }
+  h2 {
+    color: var(--accent-color);
+    margin-bottom: 12px;
+    text-shadow:
+      0 0 5px var(--glow-color),
+      0 0 10px var(--glow-color);
+  }
+  p, li {
+    margin-bottom: 10px;
+    text-shadow: 0 0 2px var(--glow-dark);
+  }
+  a {
+    color: #44ee66;
+    text-decoration: underline;
+  }
+  a:hover {
+    color: #77ff99;
+    text-decoration: none;
+  }
+  code {
+    background-color: #223322;
+    padding: 3px 6px;
+    border-radius: 4px;
+    font-family: monospace;
+    color: #a0ffa0;
+  }
+  ul {
+    margin-left: 20px;
+    margin-bottom: 15px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>مود جي بي تي</h1>
+  <h3 class="subtitle">الأمن السيبراني</h3>
+  <p class="warning">⚠️ نحنا غير مسؤولين عن أي عملية اختراق أو استخدام غير قانوني</p>
+  <nav>
+    <button data-section="intro">معلومات أساسية</button>
+    <button data-section="tools">أدوات وتقنيات</button>
+    <button data-section="protection">نصائح حماية</button>
+    <button data-section="codes">أكواد واختبارات</button>
+    <button data-section="sources">مصادر وروابط</button>
+    <button data-section="stories">قصص وأسماء هكرات</button>
+    <button data-section="darkweb">طريقة دخول الدارك ويب</button>
+    <button data-section="extras">مواضيع إضافية</button>
+  </nav>
+</header>
+
+<main id="content-area">
+  <!-- المحتوى يتغير هنا -->
+</main>
+
+<script>
+  const contentArea = document.getElementById("content-area");
+  const buttons = document.querySelectorAll("nav button");
+
+  const data = {
+    intro: `
+      <h2>معلومات أساسية عن الهكر وأنواعه</h2>
+      <p>الهكر هو شخص يستخدم مهارات تقنية لاختراق أنظمة الحواسيب أو الشبكات. الأنواع الرئيسية:</p>
+      <ul>
+        <li><b>الهاكر الأخلاقي (White Hat):</b> يختبر الأنظمة لتحسين الحماية.</li>
+        <li><b>الهاكر الأسود (Black Hat):</b> يقوم بالاختراق لأغراض ضارة أو سرقة معلومات.</li>
+        <li><b>الهاكر الرمادي (Gray Hat):</b> مزيج بين الاثنين، يقوم بالاختراق أحياناً بدون إذن لكن لأغراض غير ضارة.</li>
+        <li><b>هاكر القبعة الزرقاء (Blue Hat):</b> يختبر الأنظمة قبل إطلاقها لضمان الأمان.</li>
+        <li><b>هاكر القبعة الحمراء (Red Hat):</b> يستخدم أساليب هجومية ضد الهاكرز السيئين.</li>
+      </ul>
+      <p>الأمن السيبراني هو حماية الأنظمة الرقمية من الهجمات، ويشمل إجراءات وسياسات وتقنيات للحفاظ على الخصوصية وسلامة البيانات.</p>
+    `,
+    tools: `
+      <h2>أدوات وتقنيات مشهورة في الأمن السيبراني</h2>
+      <ul>
+        <li><b>Nmap:</b> أداة لفحص الشبكات واكتشاف الأجهزة والخدمات.</li>
+        <li><b>Wireshark:</b> لتحليل حركة الشبكة والتقاط الحزم.</li>
+        <li><b>Metasploit:</b> منصة لاختبار الاختراق وأتمتة الهجمات.</li>
+        <li><b>John the Ripper:</b> أداة لكسر كلمات السر.</li>
+        <li><b>Aircrack-ng:</b> لاختبار أمان شبكات الواي فاي.</li>
+        <li><b>Burp Suite:</b> لتحليل واختبار تطبيقات الويب.</li>
+        <li><b>Hydra:</b> لكسر كلمات السر عن طريق الهجوم بالقوة الغاشمة.</li>
+        <li><b>OWASP ZAP:</b> أداة مفتوحة المصدر لفحص ثغرات تطبيقات الويب.</li>
+      </ul>
+    `,
+    protection: `
+      <h2>نصائح حماية قوية</h2>
+      <ul>
+        <li>استخدم كلمات سر قوية وفريدة لكل حساب.</li>
+        <li>فعّل التحقق بخطوتين (2FA) أينما كان متاحاً.</li>
+        <li>تجنب الضغط على روابط أو مرفقات مشبوهة في الإيميل.</li>
+        <li>حدّث أنظمة التشغيل والبرامج بانتظام.</li>
+        <li>استخدم برامج مكافحة الفيروسات وجدران الحماية.</li>
+        <li>احرص على تشفير الاتصال باستخدام VPN موثوق.</li>
+        <li>تعلّم كيف تتحقق من صحة المواقع قبل إدخال بياناتك.</li>
+        <li>لا تشارك معلوماتك الشخصية مع أشخاص غير موثوقين.</li>
+      </ul>
+    `,
+    codes: `
+      <h2>أمثلة على أكواد هجمات واختبارات اختراق</h2>
+      <p>هنا بعض الأمثلة البسيطة لأوامر وأكواد مستخدمة في اختبارات الاختراق:</p>
+      <ul>
+        <li><code>nmap -sS 192.168.1.1</code> - مسح TCP SYN لاكتشاف المنافذ المفتوحة.</li>
+        <li><code>hydra -l admin -P passwords.txt ftp://192.168.1.10</code> - هجوم بالقوة الغاشمة على FTP.</li>
+        <li><code>sqlmap -u "http://target.com/vuln?id=1" --dump</code> - اختبار ثغرة SQL Injection.</li>
+        <li><code>airmon-ng start wlan0</code> - تفعيل وضع المراقبة لشبكة واي فاي.</li>
+        <li><code>sudo tcpdump -i eth0</code> - التقاط وتحليل حركة الشبكة.</li>
+      </ul>
+    `,
+    sources: `
+      <h2>مصادر تعليمية وروابط مهمة</h2>
+      <ul>
+        <li><a href="https://www.cybrary.it" target="_blank">Cybrary - دورات مجانية للأمن السيبراني</a></li>
+        <li><a href="https://www.hackerone.com" target="_blank">HackerOne - منصة مكافآت الثغرات</a></li>
+        <li><a href="https://www.owasp.org" target="_blank">OWASP - موارد لأمان تطبيقات الويب</a></li>
+        <li><a href="https://www.youtube.com/c/LiveOverflow" target="_blank">LiveOverflow - قناة يوتيوب تعليمية</a></li>
+        <li><a href="https://www.youtube.com/c/TheCyberMentor" target="_blank">The Cyber Mentor - قناة يوتيوب</a></li>
+        <li><a href="https://www.udemy.com/topic/cyber-security/" target="_blank">Udemy - دورات مدفوعة للأمن السيبراني</a></li>
+      </ul>
+    `,
+    stories: `
+      <h2>قصص وأسماء هكرات مشهورين</h2>
+      <ul>
+        <li><b>كيفن ميتنيك:</b> أشهر هاكر في التاريخ، تم القبض عليه بسبب اختراقه أنظمة حكومية.</li>
+        <li><b>أدريان لامو:</b> اخترق أنظمة كبيرة مثل مايكروسوفت ونيويورك تايمز.</li>
+        <li><b>جوليان أسانج:</b> مؤسس ويكيليكس، نشر معلومات سرية.</li>
+        <li><b>أندرو أوهيغينز:</b> هاكر أخلاقي متخصص في أمن المعلومات.</li>
+        <li><b>مجموعات الهاكرز:</b> مثل Anonymous وLizard Squad.</li>
+      </ul>
+    `,
+    darkweb: `
+      <h2>طريقة دخول الدارك ويب بأمان</h2>
+      <p>الدراك ويب هو جزء من الإنترنت لا يتم فهرسته في محركات البحث ويحتاج أدوات خاصة للوصول إليه.</p>
+      <ul>
+        <li>استخدم متصفح <b>Tor Browser</b> الرسمي من الموقع: <a href="https://www.torproject.org" target="_blank">torproject.org</a>.</li>
+        <li>لا تكشف عن هويتك: لا تستخدم معلومات شخصية أثناء التصفح.</li>
+        <li>فعّل VPN قبل تشغيل Tor لزيادة الحماية.</li>
+        <li>تجنب تحميل أي ملفات أو النقر على روابط مشبوهة.</li>
+        <li>استخدم أنظمة تشغيل مؤقتة (مثل Tails) للحماية القصوى.</li>
+      </ul>
+    `,
+    extras: `
+      <h2>مواضيع إضافية ومهمة</h2>
+      <ul>
+        <li><b>تشفير معلوماتك:</b> تعلم كيف تستخدم تقنيات التشفير المختلفة لحماية بياناتك.</li>
+        <li><b>أقصى حماية للأيفون:</b> تفعيل Face ID، تشفير البيانات، تحديث النظام، واستخدام VPN موثوق.</li>
+        <li><b>أقصى حماية للاندرويد والسامسونج:</b> ضبط الأذونات، تحديث النظام، استخدام تطبيقات الحماية، تفعيل التشفير، واستخدام VPN.</li>
+        <li><b>تقليل نسبة الاختراق:</b> استخدام كلمات مرور قوية، التحديث المستمر، عدم تحميل برامج من مصادر غير موثوقة.</li>
+        <li><b>تعلم لغة بايثون:</b> بداية ممتازة لتعلم الأمن السيبراني مع <a href="https://www.youtube.com/watch?v=_uQrJ0TkZlc" target="_blank">YouTube Python Tutorial</a>.</li>
+        <li><b>تشفير الإنترنت الخاص بك:</b> استخدام VPN، HTTPS، وأدوات التشفير لتأمين الاتصال.</li>
+        <li><b>إخفاء هويتك على الإنترنت:</b> استخدام Tor، VPN، وضبط إعدادات الخصوصية في المتصفحات.</li>
+        <li><b>أقوى متصفحات التشفير وVPN:</b> Tor، Brave، NordVPN، ExpressVPN، ProtonVPN.</li>
+        <li><b>تشغيل أقصى أداء للإنترنت:</b> تحديث الراوتر، استخدام DNS سريع، ضبط إعدادات الجهاز.</li>
+        <li><b>أدوات لا ينصح باستخدامها:</b> أدوات قد تكون ضارة أو غير موثوقة، كأدوات تروجان أو برامج تجسس.</li>
+        <li><b>كيفية الحصول على الأدوات:</b> من مصادر موثوقة فقط، ومواقع مشروعة مثل GitHub أو مواقع شركات الأمن.</li>
+        <li><b>كيف تدخل مجال الأمن السيبراني:</b> تعلم الشبكات، أنظمة التشغيل، لغات البرمجة، ثم تخصص في اختبار الاختراق أو التحليل الجنائي الرقمي.</li>
+        <li><b>ما هو الأمن السيبراني:</b> حماية الأنظمة الرقمية من الهجمات الإلكترونية.</li>
+        <li><b>ما هو الهكر:</b> الأشخاص الذين يستخدمون مهاراتهم التقنية لاختراق الأنظمة، سواء لأغراض ضارة أو حسنة.</li>
+        <li><b>الفرق بين الأمن السيبراني والهكر:</b> الأمن السيبراني هو المجال الواسع للحماية، والهكر هو الشخص الذي يختبر أو يخترق الأنظمة.</li>
+        <li><b>طرق حماية الإنترنت العام:</b> استخدام شبكات VPN، تجنب الدخول على شبكات واي فاي عامة غير موثوقة.</li>
+        <li><b>أنواع أدوات مثل DDoS:</b> هجمات تعطيل الخدمة الموزعة، وكيف تحمي نفسك منها باستخدام جدران الحماية وأنظمة كشف التسلل.</li>
+      </ul>
+    `
+  };
+
+  function showContent(section) {
+    if (data[section]) {
+      contentArea.innerHTML = data[section];
+    } else {
+      contentArea.innerHTML = "<p>لا توجد معلومات متاحة لهذه الفئة.</p>";
+    }
+  }
+
+  showContent("intro");
+
+  buttons.forEach(btn => {
+    btn.addEventListener("click", () => {
+      showContent(btn.dataset.section);
+    });
+  });
+</script>
+
+</body>
+</html>
